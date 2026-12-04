@@ -96,19 +96,47 @@ R_A#write memory
 
 ## Capturas
 
-Las capturas de `APE4_capturas_desde_cero/` siguen el orden de la práctica:
+Cada captura está en la carpeta `APE4_capturas_desde_cero/`. Haz clic en el nombre para abrirla.
 
-| Capturas | Etapa |
-|---|---|
-| 01 a 02 | Estado inicial sin configuración |
-| 03 a 09 | Configuración IPv4 de las PCs |
-| 10 a 15 | Configuración de interfaces de los routers y `show ip interface brief` |
-| 16 a 18 | Pruebas de conectividad local |
-| 19 a 20 | Tabla de rutas y ping antes de RIP v2 |
-| 21 a 23 | Configuración de RIP v2 |
-| 24 a 26 | `show ip route` con rutas RIP |
-| 27 a 32 | Pings entre redes y `tracert` |
-| 33 a 36 | Tablas ARP de PC0, R_A, R_C y R_B |
-| 37 | Pruebas con Add Simple PDU |
-| 38 | Topología final |
-| 39 a 40 | Tabla MAC de Switch2 antes y después del ping |
+| N.º | Captura | Qué muestra |
+|---|---|---|
+| 01 | [01_estado_inicial_topologia.png](APE4_capturas_desde_cero/01_estado_inicial_topologia.png) | Topología al inicio de la práctica, antes de configurar. |
+| 02 | [02_R_A_sin_configurar_show_ip_int_brief.png](APE4_capturas_desde_cero/02_R_A_sin_configurar_show_ip_int_brief.png) | R_A sin configurar: `show ip interface brief` con interfaces sin dirección y apagadas. |
+| 03 | [03_PC0_IP_Configuration.png](APE4_capturas_desde_cero/03_PC0_IP_Configuration.png) | Configuración IPv4 de PC0 (192.168.10.10, gateway 192.168.10.1). |
+| 04 | [04_PC4_IP_Configuration.png](APE4_capturas_desde_cero/04_PC4_IP_Configuration.png) | Configuración IPv4 de PC4 (192.168.10.12, gateway 192.168.10.1). |
+| 05 | [05_PC1_IP_Configuration.png](APE4_capturas_desde_cero/05_PC1_IP_Configuration.png) | Configuración IPv4 de PC1 (192.168.20.10, gateway 192.168.20.1). |
+| 06 | [06_PC6_IP_Configuration.png](APE4_capturas_desde_cero/06_PC6_IP_Configuration.png) | Configuración IPv4 de PC6 (192.168.20.12, gateway 192.168.20.1). |
+| 07 | [07_PC2_IP_Configuration.png](APE4_capturas_desde_cero/07_PC2_IP_Configuration.png) | Configuración IPv4 de PC2 (192.168.30.10, gateway 192.168.30.1). |
+| 08 | [08_PC5_IP_Configuration.png](APE4_capturas_desde_cero/08_PC5_IP_Configuration.png) | Configuración IPv4 de PC5 (192.168.30.12, gateway 192.168.30.1). |
+| 09 | [09_PC3_IP_Configuration.png](APE4_capturas_desde_cero/09_PC3_IP_Configuration.png) | Configuración IPv4 de PC3 (192.168.40.10, gateway 192.168.40.1). |
+| 10 | [10_R_A_config_interfaces.png](APE4_capturas_desde_cero/10_R_A_config_interfaces.png) | R_A: dirección IP y `no shutdown` en Fa0/0, Fa0/1, Se0/0/0 y Se0/1/0. |
+| 11 | [11_R_B_config_interfaces.png](APE4_capturas_desde_cero/11_R_B_config_interfaces.png) | R_B: dirección IP y `no shutdown` en Se0/0/0 y Se0/0/1. |
+| 12 | [12_R_C_config_interfaces.png](APE4_capturas_desde_cero/12_R_C_config_interfaces.png) | R_C: dirección IP y `no shutdown` en Fa0/0, Fa0/1, Se0/0/1 y Se0/1/0. |
+| 13 | [13_R_A_show_ip_int_brief_up.png](APE4_capturas_desde_cero/13_R_A_show_ip_int_brief_up.png) | R_A: `show ip interface brief` con todas las interfaces up/up. |
+| 14 | [14_R_B_show_ip_int_brief_up.png](APE4_capturas_desde_cero/14_R_B_show_ip_int_brief_up.png) | R_B: `show ip interface brief` con sus seriales up/up. |
+| 15 | [15_R_C_show_ip_int_brief_up.png](APE4_capturas_desde_cero/15_R_C_show_ip_int_brief_up.png) | R_C: `show ip interface brief` con todas las interfaces up/up. |
+| 16 | [16_ping_local_PC0_a_PC4.png](APE4_capturas_desde_cero/16_ping_local_PC0_a_PC4.png) | Prueba local: ping de PC0 a PC4 dentro de la misma LAN. |
+| 17 | [17_ping_local_PC3_a_gateway.png](APE4_capturas_desde_cero/17_ping_local_PC3_a_gateway.png) | Prueba local: ping de PC3 a su gateway 192.168.40.1. |
+| 18 | [18_R_A_ping_vecinos_seriales.png](APE4_capturas_desde_cero/18_R_A_ping_vecinos_seriales.png) | Prueba local: ping de R_A a R_B y R_C por los enlaces seriales. |
+| 19 | [19_R_A_show_ip_route_ANTES_de_RIP.png](APE4_capturas_desde_cero/19_R_A_show_ip_route_ANTES_de_RIP.png) | Antes de RIP v2: `show ip route` de R_A solo con rutas C y L. |
+| 20 | [20_ping_PC0_a_PC3_FALLA_sin_RIP.png](APE4_capturas_desde_cero/20_ping_PC0_a_PC3_FALLA_sin_RIP.png) | Antes de RIP v2: ping de PC0 a PC3 falla con *Destination host unreachable*. |
+| 21 | [21_R_A_router_rip_v2.png](APE4_capturas_desde_cero/21_R_A_router_rip_v2.png) | Configuración de RIP v2 en R_A (cuatro `network`, `no auto-summary`, `write memory`). |
+| 22 | [22_R_B_router_rip_v2.png](APE4_capturas_desde_cero/22_R_B_router_rip_v2.png) | Configuración de RIP v2 en R_B (dos `network`). |
+| 23 | [23_R_C_router_rip_v2.png](APE4_capturas_desde_cero/23_R_C_router_rip_v2.png) | Configuración de RIP v2 en R_C (cuatro `network`). |
+| 24 | [24_R_A_show_ip_route_con_RIP.png](APE4_capturas_desde_cero/24_R_A_show_ip_route_con_RIP.png) | Después de RIP v2: `show ip route` de R_A con rutas R [120/1]. |
+| 25 | [25_R_B_show_ip_route_con_RIP.png](APE4_capturas_desde_cero/25_R_B_show_ip_route_con_RIP.png) | Después de RIP v2: `show ip route` de R_B, todas las LAN como rutas R. |
+| 26 | [26_R_C_show_ip_route_con_RIP.png](APE4_capturas_desde_cero/26_R_C_show_ip_route_con_RIP.png) | Después de RIP v2: `show ip route` de R_C con rutas R [120/1]. |
+| 27 | [27_ping_PC0_a_PC3_EXITO.png](APE4_capturas_desde_cero/27_ping_PC0_a_PC3_EXITO.png) | Ping de PC0 a PC3 exitoso (4 de 4) después de RIP v2. |
+| 28 | [28_ping_PC3_a_PC6_primer_intento_ARP.png](APE4_capturas_desde_cero/28_ping_PC3_a_PC6_primer_intento_ARP.png) | Primer ping de PC3 a PC6: se pierde un paquete mientras se resuelve ARP. |
+| 29 | [29_ping_PC3_a_PC6_segundo_intento.png](APE4_capturas_desde_cero/29_ping_PC3_a_PC6_segundo_intento.png) | Segundo ping de PC3 a PC6: 4 de 4. |
+| 30 | [30_ping_PC1_a_interfaz_R_C.png](APE4_capturas_desde_cero/30_ping_PC1_a_interfaz_R_C.png) | Ping de PC1 a la interfaz remota 192.168.40.1 de R_C. |
+| 31 | [31_R_B_ping_LANs.png](APE4_capturas_desde_cero/31_R_B_ping_LANs.png) | Ping de R_B a interfaces LAN de R_A y R_C (no conectadas directamente). |
+| 32 | [32_tracert_PC0_a_PC3.png](APE4_capturas_desde_cero/32_tracert_PC0_a_PC3.png) | `tracert` de PC0 a PC3: 192.168.10.1 → 192.168.70.30 → 192.168.40.10. |
+| 33 | [33_arp_a_PC0.png](APE4_capturas_desde_cero/33_arp_a_PC0.png) | `arp -a` en PC0: solo su gateway y PC4. |
+| 34 | [34_R_A_show_arp.png](APE4_capturas_desde_cero/34_R_A_show_arp.png) | `show arp` en R_A con los hosts de sus dos LAN. |
+| 35 | [35_R_C_show_arp.png](APE4_capturas_desde_cero/35_R_C_show_arp.png) | `show arp` en R_C con los hosts de sus dos LAN. |
+| 36 | [36_R_B_show_arp_vacio_seriales.png](APE4_capturas_desde_cero/36_R_B_show_arp_vacio_seriales.png) | `show arp` en R_B vacío: solo tiene enlaces seriales (HDLC). |
+| 37 | [37_lista_PDU_Add_Simple_PDU.png](APE4_capturas_desde_cero/37_lista_PDU_Add_Simple_PDU.png) | Pruebas con Add Simple PDU en modo Realtime, todas *Successful*. |
+| 38 | [38_topologia_final.png](APE4_capturas_desde_cero/38_topologia_final.png) | Topología final configurada, con los enlaces activos. |
+| 39 | [39_Switch2_tabla_MAC_ANTES_vacia.png](APE4_capturas_desde_cero/39_Switch2_tabla_MAC_ANTES_vacia.png) | Switch2: tabla MAC vacía después de `clear mac address-table dynamic`. |
+| 40 | [40_Switch2_tabla_MAC_DESPUES_ping.png](APE4_capturas_desde_cero/40_Switch2_tabla_MAC_DESPUES_ping.png) | Switch2: tabla MAC después del ping de PC0 a PC4 (PC0 en Fa0/1, PC4 en Fa0/2). |
